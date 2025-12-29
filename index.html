@@ -16,6 +16,7 @@ header{
   display:flex;
   justify-content:space-between;
   align-items:center;
+  gap:10px;
 }
 header h2{font-size:18px}
 header span{font-size:13px;color:#aaa}
@@ -28,6 +29,9 @@ header span{font-size:13px;color:#aaa}
   color:#fff;
   cursor:pointer;
   font-size:12px;
+}
+.top-buttons .clear{
+  background:#e74c3c;
 }
 
 .main{display:flex;height:calc(100vh - 50px)}
@@ -44,13 +48,16 @@ header span{font-size:13px;color:#aaa}
 <body>
 
 <header>
-  <h2>Creative by Ashik</h2>
-  <span>HTML • CSS • JS Live Editor</span>
+  <div>
+    <h2>Creative by Ashik</h2>
+    <span>HTML • CSS • JS Live Editor</span>
+  </div>
   <div class="top-buttons">
     <button onclick="saveHTML()">Save HTML</button>
     <button onclick="saveCSS()">Save CSS</button>
     <button onclick="saveJS()">Save JS</button>
     <button onclick="saveAll()">Save All</button>
+    <button class="clear" onclick="clearAll()">Clear All</button>
   </div>
 </header>
 
@@ -99,6 +106,7 @@ ${htmlEditor.getValue()}
 </body>
 </html>`;
 }
+
 htmlEditor.on("change",runCode);
 cssEditor.on("change",runCode);
 jsEditor.on("change",runCode);
@@ -126,6 +134,15 @@ ${cssEditor.getValue()}
 ${jsEditor.getValue()}
 `;
   download("creative-by-ashik-code.txt", all);
+}
+
+function clearAll(){
+  if(confirm("All code will be cleared. Continue?")){
+    htmlEditor.setValue("");
+    cssEditor.setValue("");
+    jsEditor.setValue("");
+    iframe.srcdoc = "";
+  }
 }
 </script>
 
