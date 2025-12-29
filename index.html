@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Creative by Ashik</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/codemirror.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/theme/material-darker.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#1e1e1e;color:#fff;height:100vh}
+header{
+  background:#000;
+  padding:10px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+header h2{font-size:18px}
+header span{font-size:13px;color:#aaa}
+
+.top-buttons button{
+  margin-left:5px;
+  padding:5px 10px;
+  background:#2d89ef;
+  border:none;
+  color:#fff;
+  cursor:pointer;
+  font-size:12px;
+}
+
+.main{display:flex;height:calc(100vh - 50px)}
+.editors{width:50%;display:flex;flex-direction:column}
+.editor{flex:1;border-bottom:1px solid #333}
+.editor h3{background:#111;padding:5px 10px;font-size:13px}
+.CodeMirror{height:100%;font-size:14px}
+
+.result{width:50%;background:#fff}
+.result iframe{width:100%;height:100%;border:none}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>Creative by Ashik</h2>
+  <span>HTML • CSS • JS Live Editor</span>
+  <div class="top-buttons">
+    <button onclick="saveHTML()">Save HTML</button>
+    <button onclick="saveCSS()">Save CSS</button>
+    <button onclick="saveJS()">Save JS</button>
+    <button onclick="saveAll()">Save All</button>
+  </div>
+</header>
+
+<div class="main">
+
+  <div class="editors">
+    <div class="editor">
+      <h3>HTML</h3>
+      <textarea id="html"></textarea>
+    </div>
+    <div class="editor">
+      <h3>CSS</h3>
+      <textarea id="css"></textarea>
+    </div>
+    <div class="editor">
+      <h3>JS</h3>
+      <textarea id="js"></textarea>
+    </div>
+  </div>
+
+  <div class="result">
+    <iframe id="preview"></iframe>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/mode/xml/xml.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/mode/css/css.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/mode/javascript/javascript.min.js"></script>
+
+<script>
+const htmlEditor = CodeMirror.fromTextArea(html,{mode:"xml",theme:"material-darker",lineNumbers:true});
+const cssEditor  = CodeMirror.fromTextArea(css,{mode:"css",theme:"material-darker",lineNumbers:true});
+const jsEditor   = CodeMirror.fromTextArea(js,{mode:"javascript",theme:"material-darker",lineNumbers:true});
+const iframe = document.getElementById("preview");
+
+function runCode(){
+  iframe.srcdoc = `
+<!DOCTYPE html>
+<html>
+<head><style>${cssEditor.getValue()}</style></head>
+<body>
+${htmlEditor.getValue()}
+<script>${jsEditor.getValue()}<\/script>
+</body>
+</html>`;
+}
+htmlEditor.on("change",runCode);
+cssEditor.on("change",runCode);
+jsEditor.on("change",runCode);
+
+function download(filename, content){
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([content],{type:"text/plain"}));
+  a.download = filename;
+  a.click();
+}
+
+function saveHTML(){ download("index.html", htmlEditor.getValue()); }
+function saveCSS(){ download("style.css", cssEditor.getValue()); }
+function saveJS(){ download("script.js", jsEditor.getValue()); }
+
+function saveAll(){
+  const all = `
+<!-- index.html -->
+${htmlEditor.getValue()}
+
+/* style.css */
+${cssEditor.getValue()}
+
+// script.js
+${jsEditor.getValue()}
+`;
+  download("creative-by-ashik-code.txt", all);
+}
+</script>
+
+</body>
+</html>
